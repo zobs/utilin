@@ -64,6 +64,6 @@ export default class FindWords extends React.Component {
                 contains: contains === '' ? undefined : contains,
                 contained: contained === '' ? undefined : contained,
             }
-        }, ({ words }) => this.setState({ results: words, loading: false }));
+        }, ({ words }) => this.setState({ results: words, loading: false }), () => this.setState({ loading: false }));
     }
 }

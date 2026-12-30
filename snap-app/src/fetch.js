@@ -1,47 +1,67 @@
-const SERVER = process.env.REACT_APP_LOCAL ? "http://localhost:8080/api" : "/api";
+let worker = null;
+let nextRequestId = 1;
+const pending = new Map();
 
-function fetchBackend(path, args, onSuccess, onError) {
-    fetch(SERVER + path, args).then(response => {
-        if (response.ok) {
-            onSuccess && onSuccess(response);
-        } else {
-            response.json().then(body => {
-                alert(body.message);
-            });
+function getBaseUrl() {
+    const publicUrl = process.env.PUBLIC_URL || '';
+    if (publicUrl.startsWith('http://') || publicUrl.startsWith('https://')) {
+        return publicUrl;
+    }
+    return window.location.origin + publicUrl;
+}
+
+function getWorker() {
+    if (!worker) {
+        worker = new Worker(new URL('./engine/solver.worker.js', import.meta.url));
+        worker.onmessage = (event) => {
+            const { id, ok, data, error } = event.data;
+            const entry = pending.get(id);
+            if (!entry) return;
+            pending.delete(id);
+            if (ok) {
+                entry.resolve(data);
+            } else {
+                entry.reject(new Error(error || 'Solver error'));
+            }
+        };
+        worker.onerror = (event) => {
+            const err = new Error(event.message || 'Solver worker crashed');
+            for (const entry of pending.values()) {
+                entry.reject(err);
+            }
+            pending.clear();
+            worker = null;
+        };
+        // Preload dictionaries in background as soon as the app starts
+        worker.postMessage({ id: 0, type: 'warmup', baseUrl: getBaseUrl() });
+    }
+    return worker;
+}
+
+// Start loading dictionary in background immediately
+if (typeof window !== 'undefined' && typeof Worker !== 'undefined') {
+    getWorker();
+}
+
+export function postJson(args, onSuccess, onError) {
+    const w = getWorker();
+    const id = nextRequestId++;
+    new Promise((resolve, reject) => {
+        pending.set(id, { resolve, reject });
+        w.postMessage({
+            id,
+            type: 'request',
+            baseUrl: getBaseUrl(),
+            path: args.path,
+            body: args.body,
+        });
+    }).then(
+        data => {
+            if (onSuccess) onSuccess(data);
+        },
+        err => {
+            alert(err.message);
+            if (onError) onError(err);
         }
-    });
-}
-
-function get(args, onSuccess, onError) {
-    fetchBackend(args.path, { method: 'GET' }, onSuccess, onError);
-}
-exports.get = get;
-
-exports.getJson = function ( args, onSuccess, onError) {
-    get({ path: args.path }, response => {
-        response.json().then(body => {
-            onSuccess && onSuccess(body);
-        });
-    }, onError);
-}
-
-function post(args, onSuccess, onError) {
-    fetchBackend(args.path, {
-        method: 'POST',
-        body: args.body,
-        headers: args.headers,
-    }, response => {
-        response.json().then(body => {
-            onSuccess && onSuccess(body);
-        });
-    }, onError);
-}
-exports.post = post;
-
-exports.postJson = function (args, onSuccess, onError) {
-    post({
-        path: args.path,
-        body: JSON.stringify(args.body),
-        headers: { 'Content-type': 'application/json' },
-    }, onSuccess, onError);
+    );
 }

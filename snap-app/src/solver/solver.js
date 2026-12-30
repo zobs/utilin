@@ -117,6 +117,7 @@ class Solver extends React.Component {
                 <div>
                     {"Letters/parts: "}
                     <input
+                        className="parsed"
                         style={{ width: 500 }}
                         value={query}
                         onChange={e => this.setState({ query: e.target.value })}
@@ -192,7 +193,7 @@ class Solver extends React.Component {
                 wordLengths: wordLengths.length > 0 ? wordLengths.trim().split(/[^0-9]+/) : undefined,
                 canRearrange,
             }
-        }, ({ results }) => this.setState({ results, loading: false }));
+        }, ({ results }) => this.setState({ results, loading: false }), () => this.setState({ loading: false }));
         this.setSearchParams();
     }
 }

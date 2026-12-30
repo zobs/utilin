@@ -297,7 +297,7 @@ export default class Wordsearch extends React.Component {
             hitLimit,
             hoveringId: undefined,
             loading: false,
-        }));
+        }), () => this.setState({ loading: false }));
     }
 
     copyResultsToClipboard = () => {
