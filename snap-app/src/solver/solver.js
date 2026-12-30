@@ -1,5 +1,5 @@
 import React from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { postJson } from "../fetch";
 import "./solver.css";
 
@@ -111,7 +111,7 @@ class Solver extends React.Component {
                 <span className="parsed">"ABC"</span> to forbid spaces,{" "}
                 and <span className="parsed">{"{}, ?, +"}</span> as in regular expressions.
                 <br />
-                See <a href="https://github.com/kevinychen/snap2/wiki/Heavy-duty-anagram-solver#syntax">this page</a> for more details on the syntax.
+                See <Link to="/syntax">this page</Link> for more details on the syntax.
             </div>
             <div className="block">
                 <div>

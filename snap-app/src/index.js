@@ -11,6 +11,7 @@ import {
 } from 'react-router-dom';
 import FindWords from './findwords';
 import Solver from './solver';
+import SolverSyntax from './solver/syntax';
 import Wordsearch from './wordsearch';
 import './index.css';
 
@@ -53,6 +54,7 @@ function App() {
         <Routes>
             <Route path="/wordsearch" element={<><Header mode="wordsearch" /><Wordsearch /></>} />
             <Route path="/solver" element={<><Header mode="solver" /><Solver /></>}/>
+            <Route path="/syntax" element={<><Header mode="solver" /><SolverSyntax /></>}/>
             <Route path="/findwords" element={<><Header mode="findwords" /><FindWords /></>} />
             <Route path="/index.html" element={<Navigate to="/" />} />
             <Route path="/wordsearch.html" element={<Navigate to="/wordsearch" />} />
