@@ -3,10 +3,6 @@ package com.kyc.snap.api;
 import java.util.List;
 import java.util.Set;
 
-import com.kyc.snap.crossword.Crossword;
-import com.kyc.snap.crossword.CrosswordClues;
-import com.kyc.snap.crossword.CrosswordFormula;
-import com.kyc.snap.grid.Grid;
 import com.kyc.snap.solver.GenericSolver;
 import com.kyc.snap.words.WordSearchSolver;
 
@@ -29,30 +25,6 @@ public interface WordsService {
             List<String> grid, Set<String> wordBank, boolean boggle, boolean fuzzy) {}
 
     record SolveWordSearchResponse(List<WordSearchSolver.Result> results, boolean hitLimit) {}
-
-    @POST
-    @Path("words/findCrossword")
-    FindCrosswordResponse findCrossword(FindCrosswordRequest request);
-
-    record FindCrosswordRequest(Grid grid) {}
-
-    record FindCrosswordResponse(Crossword crossword) {}
-
-    @POST
-    @Path("words/parseCrosswordClues")
-    ParseCrosswordCluesResponse parseCrosswordClues(ParseCrosswordCluesRequest request);
-
-    record ParseCrosswordCluesRequest(String unparsedClues) {}
-
-    record ParseCrosswordCluesResponse(CrosswordClues clues) {}
-
-    @POST
-    @Path("words/crosswordFormulas")
-    GetCrosswordFormulasResponse getCrosswordFormulas(GetCrosswordFormulasRequest request);
-
-    record GetCrosswordFormulasRequest(Crossword crossword, CrosswordClues clues) {}
-
-    record GetCrosswordFormulasResponse(List<CrosswordFormula> formulas) {}
 
     @POST
     @Path("words/pregex")

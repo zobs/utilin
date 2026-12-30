@@ -4,10 +4,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import com.kyc.snap.api.WordsService;
-import com.kyc.snap.crossword.Crossword;
-import com.kyc.snap.crossword.CrosswordClues;
-import com.kyc.snap.crossword.CrosswordFormula;
-import com.kyc.snap.crossword.CrosswordParser;
 import com.kyc.snap.solver.GenericSolver;
 import com.kyc.snap.solver.PregexSolver;
 import com.kyc.snap.words.CustomDictionary;
@@ -20,7 +16,6 @@ import one.util.streamex.EntryStream;
 
 public record WordsResource(
         WordSearchSolver wordsearchSolver,
-        CrosswordParser crosswordParser,
         PregexSolver pregexSolver,
         Dictionary dictionary) implements WordsService {
 
@@ -40,25 +35,6 @@ public record WordsResource(
                 request.boggle(),
                 wordLengths);
         return new SolveWordSearchResponse(results.results(), results.hitLimit());
-    }
-
-    @Override
-    public FindCrosswordResponse findCrossword(FindCrosswordRequest request) {
-        Crossword crossword = crosswordParser.parseCrossword(request.grid());
-        return new FindCrosswordResponse(crossword);
-    }
-
-    @Override
-    public ParseCrosswordCluesResponse parseCrosswordClues(ParseCrosswordCluesRequest request) {
-        CrosswordClues clues = crosswordParser.parseClues(request.unparsedClues());
-        return new ParseCrosswordCluesResponse(clues);
-    }
-
-    @Override
-    public GetCrosswordFormulasResponse getCrosswordFormulas(GetCrosswordFormulasRequest request) {
-        List<CrosswordFormula> formulas = crosswordParser
-                .getFormulas(request.crossword(), request.clues());
-        return new GetCrosswordFormulasResponse(formulas);
     }
 
     @Override

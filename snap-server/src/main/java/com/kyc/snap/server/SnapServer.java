@@ -4,15 +4,8 @@ import java.net.URL;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 
-import org.glassfish.jersey.media.multipart.MultiPartFeature;
-
-import com.kyc.snap.crossword.CrosswordParser;
-import com.kyc.snap.google.GoogleAPIManager;
-import com.kyc.snap.grid.GridParser;
-import com.kyc.snap.opencv.OpenCvManager;
 import com.kyc.snap.solver.EnglishModel;
 import com.kyc.snap.solver.PregexSolver;
-import com.kyc.snap.store.FileStore;
 import com.kyc.snap.words.EnglishDictionary;
 import com.kyc.snap.words.WordSearchSolver;
 
@@ -44,21 +37,13 @@ public class SnapServer extends Application<Configuration> {
                 responseContext.getHeaders().add("Access-Control-Allow-Headers", "*");
             });
 
-        GoogleAPIManager googleApi = new GoogleAPIManager();
-        OpenCvManager openCv = new OpenCvManager();
-        GridParser gridParser = new GridParser(openCv);
-        CrosswordParser crosswordParser = new CrosswordParser();
         EnglishDictionary dictionary = new EnglishDictionary();
         WordSearchSolver wordSearchSolver = new WordSearchSolver();
         PregexSolver pregexSolver = new PregexSolver(new EnglishModel(dictionary));
-        FileStore store = new FileStore();
 
         environment.jersey().setUrlPattern("/api/*");
 
-        environment.jersey().register(new MultiPartFeature());
-        environment.jersey().register(new WordsResource(wordSearchSolver, crosswordParser, pregexSolver, dictionary));
-        environment.jersey().register(new FileResource(store));
-        environment.jersey().register(new DocumentResource(store, googleApi, gridParser, crosswordParser));
+        environment.jersey().register(new WordsResource(wordSearchSolver, pregexSolver, dictionary));
     }
 
     static class SinglePageAppAssetsBundle extends AssetsBundle {

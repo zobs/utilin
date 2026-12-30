@@ -10,7 +10,6 @@ import {
     Link,
 } from 'react-router-dom';
 import FindWords from './findwords';
-import Parser from './parser';
 import Solver from './solver';
 import Wordsearch from './wordsearch';
 import './index.css';
@@ -20,11 +19,6 @@ function Index() {
         <div className="title">
             <Link to="/" className="inline"><img src="./wrench.png" alt="Home" /></Link>
             util.in
-        </div>
-        <div className="block">
-            <Link to="/parser"><span className="link">GRID PARSER</span></Link>
-            <br />
-            Parse grids and crosswords in images and PDFs
         </div>
         <div className="block">
             <Link to="/wordsearch"><span className="link">WORD SEARCH</span></Link>
@@ -47,7 +41,6 @@ function Index() {
 function Header({ mode }) {
     return <div className="block">
         <Link to="/" className="inline"><img src="./wrench.png" alt="Home" /></Link>
-        <Link to="/parser"><span className={classNames("inline link", {selected: mode === "parser"})}>GRID PARSER</span></Link>
         <Link to="/wordsearch"><span className={classNames("inline link", {selected: mode === "wordsearch"})}>WORD SEARCH</span></Link>
         <Link to="/solver"><span className={classNames("inline link", {selected: mode === "solver"})}>HEAVY-DUTY ANAGRAM SOLVER</span></Link>
         <Link to="/findwords"><span className={classNames("inline link", {selected: mode === "findwords"})}>FIND WORDS</span></Link>
@@ -58,12 +51,10 @@ function App() {
     return <Router>
         <GithubCorner href="https://github.com/kevinychen/snap2" />
         <Routes>
-            <Route path="/parser" element={<><Header mode="parser" /><Parser /></>} />
-            <Route path="/wordsearch" element={<><Header mode="wordsearch" /><Wordsearch /></>} i/>
+            <Route path="/wordsearch" element={<><Header mode="wordsearch" /><Wordsearch /></>} />
             <Route path="/solver" element={<><Header mode="solver" /><Solver /></>}/>
             <Route path="/findwords" element={<><Header mode="findwords" /><FindWords /></>} />
             <Route path="/index.html" element={<Navigate to="/" />} />
-            <Route path="/document.html" element={<Navigate to="/parser" />} />
             <Route path="/wordsearch.html" element={<Navigate to="/wordsearch" />} />
             <Route path="/solver.html" element={<Navigate to="/solver" />} />
             <Route path="/findwords.html" element={<Navigate to="/findwords" />} />
