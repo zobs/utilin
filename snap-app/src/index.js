@@ -50,7 +50,7 @@ function Header({ mode }) {
 
 function App() {
     return <Router>
-        <GithubCorner href="https://github.com/kevinychen/snap2" />
+        <GithubCorner href="https://github.com/zobs/utilin" />
         <Routes>
             <Route path="/wordsearch" element={<><Header mode="wordsearch" /><Wordsearch /></>} />
             <Route path="/solver" element={<><Header mode="solver" /><Solver /></>}/>
